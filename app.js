@@ -68,7 +68,7 @@ $('showLiquor').onclick=()=>{cat='slijterij';renderChips();renderGrid();$('assor
 const shown=()=>products.filter(p=>p.visible!==false);
 function renderGrid(){
   const list=shown().filter(p=>(cat==='alle'||p.cat===cat)&&(!query||(p.name+' '+(p.nameEn||'')).toLowerCase().includes(query))).sort((a,b)=>CATS.indexOf(catOf(a.cat))-CATS.indexOf(catOf(b.cat))||pname(a).localeCompare(pname(b)));
-    $('grid').innerHTML=list.length?list.map(p=>{const c=catOf(p.cat);return `<article class="card"><div class="pic" style="background:${c.col};position:relative">${p.cat==='slijterij'?'<span class="tag18" style="top:0;left:0">18+</span>':''}${ICON[c.id]}</div>
+    $('grid').innerHTML=list.length?list.map(p=>{const c=catOf(p.cat);return `<article class="card"><div class="pic" style="background:${c.col};position:relative">${p.cat==='slijterij'?'<span class="tag18" style="top:0;left:0;z-index:1">18+</span>':''}${/^images\/[\w.-]+$/.test(p.img||'')?`<img src="${p.img}" alt="" loading="lazy">`:ICON[c.id]}</div>
    <div class="body"><div class="name">${esc(pname(p))}</div><div class="unit">${esc(p.unit)}${p.unit?' · ':''}${esc(c[lang])}</div>
    <div class="row"><span class="price">${eur(p.price)}</span>${p.stock===false?`<span class="out">${t('sold')}</span>`:`<button type="button" class="add" data-add="${esc(p.id)}" aria-label="${esc(pname(p))}">${t('add')}</button>`}</div></div></article>`}).join('')
    :`<div class="empty" style="grid-column:1/-1">${t('none')}</div>`;

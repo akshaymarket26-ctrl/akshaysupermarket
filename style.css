@@ -141,3 +141,5 @@ td .del{background:transparent;color:var(--bad);border:2px solid var(--bad);min-
 #assortiment{padding-top:32px}
 .logo{font-size:22px}
 @media(max-width:600px){header .wrap{min-height:58px;flex-wrap:nowrap}nav a{display:none}header{position:sticky}.savebar{top:58px}#q{max-width:none;margin:0}}
+.card .pic img{width:100%;height:100%;object-fit:cover;display:block}
+.card .pic:has(img){background:#fff!important}

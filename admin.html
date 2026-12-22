@@ -10,6 +10,15 @@
 <link rel="stylesheet" href="style.css">
 <style>
 .savebar{position:sticky;top:68px;z-index:15;background:var(--yel);color:var(--plum);padding:10px 0;display:none}
+.savebar.ok{background:#1f8a4c;color:#fff}.savebar.err{background:#c62828;color:#fff}
+.thumb{width:64px;height:64px;border-radius:10px;object-fit:cover;display:block;background:var(--line)}
+.photo{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pick{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:12px;font-weight:700;cursor:pointer;background:var(--plum);color:#fff;font-size:15px}
+.pick.alt{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.pick input{position:absolute;width:1px;height:1px;opacity:0}
+.pick:focus-within{outline:3px solid var(--yel)}
+#aPrev{width:96px;height:96px}
+@media(max-width:600px){.savebar{top:58px}}
 .savebar.show{display:block}
 .savebar .wrap{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;font-weight:700}
 </style>
@@ -20,8 +29,7 @@
   <a class="logo" href="index.html">Akshay<small>Control panel</small></a>
   <nav><a href="index.html">View shop</a><button class="lang" id="logout" type="button" style="display:none">Sign out</button></nav>
 </div></header>
-<div class="savebar" id="savebar"><div class="wrap"><span id="dirtyText">You have unsaved changes</span>
-  <span style="display:flex;gap:8px"><button class="ghost" type="button" id="discard">Discard</button><button class="btn2" type="button" id="publish">Publish changes</button></span></div></div>
+<div class="savebar" id="savebar" role="status"><div class="wrap"><span id="saveText">Saving…</span></div></div>
 
 <section id="admin"><div class="wrap">
 
@@ -29,7 +37,7 @@
   <h2>Sign in</h2>
   <p>This panel saves your products straight into your GitHub repository. Sign in with a GitHub access token (see the guide in README.md).</p>
   <form id="loginForm" style="display:grid;gap:12px">
-    <label>Repository (owner/name)<input id="repo" required placeholder="saravananguna025-lang/akshay-website"></label>
+    <label>Repository (owner/name)<input id="repo" required placeholder="akshaymarket26-ctrl/akshaysupermarket"></label>
     <label>GitHub access token<input id="token" type="password" required autocomplete="off" placeholder="github_pat_..."></label>
     <label class="toggle"><input type="checkbox" id="remember"> Remember me on this device</label>
     <button class="btn" type="submit">Sign in</button>
@@ -39,7 +47,7 @@
 
 <div id="app" style="display:none">
   <h2>Control panel</h2>
-  <p class="note">Edit below, then press <b>Publish changes</b>. Your shop updates for visitors about 1 minute later.</p>
+  <p class="note">Every change saves by itself. Your shop shows it about 1 minute later.</p>
   <div class="kpis">
     <div><b id="kAll">0</b>products</div>
     <div><b id="kStock">0</b>in stock</div>
@@ -55,7 +63,13 @@
       <label>Category<select id="aCat"></select></label>
       <label>Price (€)<input id="aPrice" type="number" step="0.01" min="0" required placeholder="1.99"></label>
       <label>Size / unit<input id="aUnit" placeholder="200 g"></label>
-      <button class="btn" type="submit">Add product</button>
+      <div style="grid-column:1/-1" class="photo" id="aPhotoRow">
+        <img id="aPrev" class="thumb" alt="" hidden>
+        <label class="pick">Take photo<input type="file" accept="image/*" capture="environment" id="aCam"></label>
+        <label class="pick alt">Upload photo<input type="file" accept="image/*" id="aFile"></label>
+        <button type="button" class="ghost" id="aClear" hidden style="min-height:44px">Remove photo</button>
+      </div>
+      <button class="btn" type="submit" id="aSubmit">Add product</button>
     </form>
   </div>
 
@@ -68,7 +82,7 @@
       </div>
     </div>
     <div class="scroll" style="margin-top:12px">
-    <table class="stack"><thead><tr><th>Name (NL)</th><th>Name (EN)</th><th>Category</th><th>Price €</th><th>Unit</th><th>In stock</th><th>Visible</th><th></th></tr></thead>
+    <table class="stack"><thead><tr><th>Photo</th><th>Name (NL)</th><th>Name (EN)</th><th>Category</th><th>Price €</th><th>Unit</th><th>In stock</th><th>Visible</th><th></th></tr></thead>
     <tbody id="aBody"></tbody></table>
     </div>
   </div>
