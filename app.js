@@ -128,4 +128,8 @@ if(window.claude?.use)(async()=>{
     if(p.exists){fromDb=true;show(p.data().list,s.exists?{...s.data()}:{})}
   }catch(e){console.warn(e)}
 })();
+
+/* Secret way in for the owner: tap the shop name 5 times quickly */
+{let taps=0,tt;const go=e=>{taps++;clearTimeout(tt);tt=setTimeout(()=>taps=0,2500);if(taps>=5){taps=0;e.preventDefault();location.href='admin.html'}};
+ document.querySelector('.logo').addEventListener('click',go);document.querySelector('.board h1').addEventListener('click',go);}
 }
