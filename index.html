@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Akshay Supermarkt & Slijterij · Rijswijk</title>
+<meta name="claude:search" content="Website for a neighbourhood supermarket and liquor store with a Dutch and English language switch, a product catalogue of snacks, chocolate, cold drinks, hot drinks and spirits, and a basket that builds an order list for pickup. Bright orange and deep plum illustrated shop poster style.">
+<meta name="description" content="Supermarkt en slijterij aan de Herenstraat 88 in Rijswijk. Snacks, chocolade, frisdrank, warme dranken en drank. Bestel online, 24/7.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="#top" aria-label="Akshay Supermarkt &amp; Slijterij">Akshay</a>
+  <nav>
+    <a href="#assortiment" data-t="navShop">Assortiment</a>
+    <a href="#slijterij" data-t="navLiquor">Slijterij</a>
+    <a href="#contact" data-t="navContact">Contact</a>
+    <a href="admin.html" id="adminBtn" style="display:none;background:var(--or);color:#fff;min-height:40px;align-items:center;padding:0 14px;border-radius:12px;font-weight:700;text-decoration:none">Admin</a>
+    <button class="lang" id="lang" type="button" aria-label="Switch language">EN</button>
+    <button id="cartBtn" type="button"><span data-t="basket">Mandje</span> (<span id="count">0</span>)</button>
+  </nav>
+</div></header>
+<div class="banner" id="banner"></div>
+
+<div class="sign" id="top">
+  <div class="board"><div class="wrap"><h1>AKSHAY<span>Supermarkt &amp; Slijterij</span></h1></div></div>
+  <div class="awning" aria-hidden="true"></div>
+  <div class="under"><div class="wrap">
+    <p class="where">Herenstraat 88 · 2282 CA Rijswijk</p>
+    <p class="tag" data-t="tag">Online bestellen 24/7</p>
+    <div class="cta">
+      <a class="b1" href="#assortiment" data-t="ctaShop">Bekijk assortiment</a>
+      <a class="b2" href="#contact" data-t="ctaRoute">Route &amp; openingstijden</a>
+    </div>
+  </div></div>
+</div>
+
+<section id="assortiment"><div class="wrap">
+  <h2 data-t="navShop">Assortiment</h2>
+  <p class="note" id="srcNote" data-t="priceNote">Prijzen in euro, inclusief btw.</p>
+  <div class="bar"><div id="chips" role="group" aria-label="Categorie" style="display:flex;gap:10px;flex-wrap:wrap"></div><input id="q" type="search" data-tp="search" placeholder="Zoek een product" aria-label="Zoek een product"></div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section class="slij" id="slijterij"><div class="wrap">
+  <div>
+    <h2 data-t="liqTitle">De slijterij</h2>
+    <p data-t="liqText">Alleen 18+. Geen ID, geen alcohol.</p>
+    <button class="btn" type="button" id="showLiquor" data-t="liqBtn">Bekijk de slijterij</button>
+  </div>
+  <div><div class="big">NIX18</div></div>
+</div></section>
+
+<section><div class="wrap">
+  <h2 data-t="howTitle">Zo bestel je</h2>
+  <div class="steps">
+    <div><b>1</b><h3 data-t="s1t">Kies je producten</h3></div>
+    <div><b>2</b><h3 data-t="s2t">Stuur je bestellijst</h3></div>
+    <div><b>3</b><h3 data-t="s3t">Ophalen en betalen</h3></div>
+  </div>
+</div></section>
+
+<section class="contact" id="contact"><div class="wrap">
+  <div><h3 data-t="addr">Adres</h3><p>Herenstraat 88<br>2282 CA Rijswijk</p><p><a href="https://www.google.com/maps/search/?api=1&amp;query=Herenstraat+88+2282+CA+Rijswijk" data-t="maps">Open in Google Maps</a></p></div>
+  <div><h3 data-t="hoursT">Openingstijden winkel</h3><p id="hours"></p></div>
+  <div><h3>Contact</h3><p><span data-t="tel">Telefoon</span>: <span id="phone"></span><br>E-mail: <span id="email"></span></p></div>
+</div></section>
+
+<footer><div class="wrap"><span>© Akshay Supermarkt &amp; Slijterij · Herenstraat 88, Rijswijk</span><span data-t="foot">Alcohol verkopen we niet aan jongeren onder de 18.</span></div></footer>
+
+<div id="shade"></div>
+<aside id="cart" aria-label="Mandje">
+  <div class="head"><h3 style="margin:0" data-t="yourBasket">Je mandje</h3><button type="button" id="closeCart" data-t="close">Sluiten</button></div>
+  <div class="inner">
+    <div id="lines"></div>
+    <div class="total"><span data-t="total">Totaal</span><span id="total">€ 0,00</span></div>
+    <form id="orderForm" style="display:grid;gap:10px">
+      <label><span data-t="oName">Naam</span><input id="oName" required autocomplete="name"></label>
+      <label><span data-t="tel">Telefoon</span><input id="oTel" required type="tel" autocomplete="tel"></label>
+      <label><span data-t="oWhen">Ophalen op</span><input id="oWhen" data-tp="oWhenPh" placeholder="bijv. morgen 17:00"></label>
+      <label><span data-t="oNote">Opmerking</span><textarea id="oNote" rows="2"></textarea></label>
+      <div class="age" id="ageBox" style="display:none"><input type="checkbox" id="oAge"><label for="oAge" style="display:block;font-weight:400" data-t="age">Ik ben 18 jaar of ouder en laat bij het ophalen mijn ID zien.</label></div>
+      <button class="btn" type="submit" data-t="make">Maak bestellijst</button>
+    </form>
+    <div id="summary"></div>
+    <div id="sendRow" style="display:none;gap:8px;flex-wrap:wrap">
+      <button class="btn2" type="button" id="copyBtn" data-t="copy">Kopieer bestellijst</button>
+      <a class="btn" id="waBtn" target="_blank" rel="noopener" data-t="wa" style="display:none;align-items:center;min-height:44px;padding:0 18px;border-radius:12px;font-weight:700;text-decoration:none;color:#fff">Stuur via WhatsApp</a>
+    </div>
+    <p class="note" id="sendNote" style="display:none"></p>
+  </div>
+</aside>
+<div id="toast" role="status"></div>
+<script src="shared.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
