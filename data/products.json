@@ -1,0 +1,192 @@
+[
+ {
+  "id": "p01",
+  "name": "Chips paprika",
+  "nameEn": "Paprika crisps",
+  "cat": "snacks",
+  "price": 1.99,
+  "unit": "200 g",
+  "stock": true,
+  "visible": true
+ },
+ {
+  "id": "p02",
+  "name": "Chips naturel",
+  "nameEn": "Salted crisps",
+  "cat": "snacks",
+  "price": 1.99,
+  "unit": "200 g",
+  "stock": true,
+  "visible": true
+ },
+ {
+  "id": "p03",
+  "name": "Borrelnootjes",
+  "nameEn": "Party nuts",
+  "cat": "snacks",
+  "price": 2.49,
+  "unit": "300 g",
+  "stock": true,
+  "visible": true
+ },
+ {
+  "id": "p04",
+  "name": "Stroopwafels",
+  "nameEn": "Stroopwafels",
+  "cat": "snacks",
+  "price": 2.29,
+  "unit": "10 st",
+  "stock": true,
+  "visible": true
+ },
+ {
+  "id": "p05",
+  "name": "Melkchocolade reep",
+  "nameEn": "Milk chocolate bar",
+  "cat": "chocolade",
+  "price": 1.79,
+  "unit": "100 g",
+  "stock": true,
+  "visible": true
+ },
+ {
+  "id": "p06",
+  "name": "Pure chocolade 70%",
+  "nameEn": "Dark chocolate 70%",
+  "cat": "chocolade",
+  "price": 2.29,
+  "unit": "100 g",
+  "stock": true,
+  "visible": true
+ },
+ {
+  "id": "p07",
+  "name": "Chocoladerepen multipack",
+  "nameEn": "Chocolate bars multipack",
+  "cat": "chocolade",
+  "price": 3.49,
+  "unit": "6 st",
+  "stock": true,
+  "visible": true
+ },
+ {
+  "id": "p08",
+  "name": "Cola",
+  "nameEn": "Cola",
+  "cat": "frisdrank",
+  "price": 1.69,
+  "unit": "1,5 L",
+  "stock": true,
+  "visible": true
+ },
+ {
+  "id": "p09",
+  "name": "Sinas blikje",
+  "nameEn": "Orange soda can",
+  "cat": "frisdrank",
+  "price": 0.89,
+  "unit": "33 cl",
+  "stock": true,
+  "visible": true
+ },
+ {
+  "id": "p10",
+  "name": "Energydrink",
+  "nameEn": "Energy drink",
+  "cat": "frisdrank",
+  "price": 1.49,
+  "unit": "25 cl",
+  "stock": true,
+  "visible": true
+ },
+ {
+  "id": "p11",
+  "name": "Mineraalwater",
+  "nameEn": "Mineral water",
+  "cat": "frisdrank",
+  "price": 0.99,
+  "unit": "1,5 L",
+  "stock": true,
+  "visible": true
+ },
+ {
+  "id": "p12",
+  "name": "Koffiebonen",
+  "nameEn": "Coffee beans",
+  "cat": "warm",
+  "price": 6.99,
+  "unit": "500 g",
+  "stock": true,
+  "visible": true
+ },
+ {
+  "id": "p13",
+  "name": "Zwarte thee",
+  "nameEn": "Black tea",
+  "cat": "warm",
+  "price": 2.19,
+  "unit": "20 zakjes",
+  "stock": true,
+  "visible": true
+ },
+ {
+  "id": "p14",
+  "name": "Chocolademelk poeder",
+  "nameEn": "Hot chocolate powder",
+  "cat": "warm",
+  "price": 2.79,
+  "unit": "400 g",
+  "stock": true,
+  "visible": true
+ },
+ {
+  "id": "p15",
+  "name": "Pils krat",
+  "nameEn": "Lager crate",
+  "cat": "slijterij",
+  "price": 17.99,
+  "unit": "24 x 30 cl",
+  "stock": true,
+  "visible": true
+ },
+ {
+  "id": "p16",
+  "name": "Rode wijn",
+  "nameEn": "Red wine",
+  "cat": "slijterij",
+  "price": 6.49,
+  "unit": "75 cl",
+  "stock": true,
+  "visible": true
+ },
+ {
+  "id": "p17",
+  "name": "Witte wijn",
+  "nameEn": "White wine",
+  "cat": "slijterij",
+  "price": 5.99,
+  "unit": "75 cl",
+  "stock": true,
+  "visible": true
+ },
+ {
+  "id": "p18",
+  "name": "Jonge jenever",
+  "nameEn": "Young jenever",
+  "cat": "slijterij",
+  "price": 15.49,
+  "unit": "1 L",
+  "stock": true,
+  "visible": true
+ },
+ {
+  "id": "p19",
+  "name": "Whisky",
+  "nameEn": "Whisky",
+  "cat": "slijterij",
+  "price": 24.99,
+  "unit": "70 cl",
+  "stock": true,
+  "visible": true
+ }
+]
